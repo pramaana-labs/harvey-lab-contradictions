@@ -1,0 +1,144 @@
+-- Example 3: The rubric inherits an error from source documents
+-- Harvey LAB task 24, issue 24.1 C-004, C-005, C-006.
+--
+-- What this file shows:
+--   1. The nine tainted rows and the subtotal row's own year cells add up to $22,200,000, and its Total cell prints $24,200,000.
+--   2. From the nine rows the disgorgement is $9,006,000, and from the printed subtotal $10,166,000.
+--   3. The $10,166,000 of C-005 and C-006 is computed from the printed $24,200,000, and the same calculation on the nine rows gives $9,006,000.
+--   4. A memorandum that states what the nine tainted rows add up to, and a redline computed from that figure, do not pass C-004, C-005 or C-006.
+-- Each is stated after the blocks its proof cites.
+
+-- 1. The nine tainted rows and the subtotal row's own year cells add up to $22,200,000, and its Total cell prints $24,200,000
+
+Table (Section 42.1a — The hospital register). A hospital is one of:
+|----------|-------------|---------------------------------------------|---------|----------------------|-------------------------------------|----------------|--------------------------|--------------|--------------|--------------|--------------|----------------------------|
+| hospital | hospital ID | hospital name                               | country | city and state       | contract type                       | classification | basis for classification | 2019 revenue | 2020 revenue | 2021 revenue | 2022 revenue | first quarter 2023 revenue |
+|----------|-------------|---------------------------------------------|---------|----------------------|-------------------------------------|----------------|--------------------------|--------------|--------------|--------------|--------------|----------------------------|
+| BR001    | "BR-001"    | "Hospital Regional de Campinas"             | Brazil  | "Campinas, SP"       | Formulary Placement and Procurement | tainted        | "Evidence of improper payments to procurement director per Whitmore review (Dec 15, 2023); payments classified as 'consulting fees' in Varden records" | $580,000 | $820,000 | $1,050,000 | $1,180,000 | $340,000 |
+| BR002    | "BR-002"    | "Centro Oncológico de Belo Horizonte"       | Brazil  | "Belo Horizonte, MG" | Procurement Contract                | tainted        | "Improper 'educational sponsorship' payments to formulary committee member; corroborated by email evidence produced in investigation" | $410,000 | $590,000 | $780,000 | $910,000 | $260,000 |
+| BR003    | "BR-003"    | "Hospital Universitário de Ribeirão Preto"  | Brazil  | "Ribeirão Preto, SP" | Formulary Placement                 | tainted        | "Varden invoices show 'market access advisory' fees correlating to contract awards" | $320,000 | $470,000 | $610,000 | $730,000 | $190,000 |
+| BR005    | "BR-005"    | "Hospital Santa Casa de São Paulo"          | Brazil  | "São Paulo, SP"      | Formulary Placement and Procurement | tainted        | "Varden sub-agent made direct payments to hospital purchasing officer; bank transfer records confirm pattern of payments preceding contract renewals" | $490,000 | $680,000 | $870,000 | $990,000 | $290,000 |
+| BR006    | "BR-006"    | "Hospital das Clínicas de Porto Alegre"     | Brazil  | "Porto Alegre, RS"   | Procurement Contract                | tainted        | "Improper travel and entertainment expenses paid to formulary committee chair through Varden; receipts obtained during Whitmore forensic review" | $260,000 | $380,000 | $500,000 | $580,000 | $150,000 |
+| BR007    | "BR-007"    | "Instituto de Oncologia do Recife"          | Brazil  | "Recife, PE"         | Formulary Placement                 | tainted        | "Cash payments to hospital director documented in Varden expense reports as 'local advisory services'; no legitimate advisory agreement on file" | $200,000 | $310,000 | $420,000 | $490,000 | $130,000 |
+| MX001    | "MX-001"    | "Hospital General de Guadalajara"           | Mexico  | "Guadalajara, JAL"   | Formulary Placement and Procurement | tainted        | "Improper payments to hospital pharmacy director; payments routed through Varden sub-agent in Mexico City" | $190,000 | $340,000 | $480,000 | $560,000 | $130,000 |
+| MX002    | "MX-002"    | "Hospital Civil de Puebla"                  | Mexico  | "Puebla, PUE"        | Procurement Contract                | tainted        | "Kickback payments to procurement committee members; corroborated by WhatsApp messages produced in investigation and Varden accounting ledger entries" | $310,000 | $440,000 | $570,000 | $650,000 | $180,000 |
+| MX003    | "MX-003"    | "Centro Hospitalario de Mérida"             | Mexico  | "Mérida, YUC"        | Formulary Placement and Procurement | tainted        | "Improper 'consulting fee' payments to hospital formulary director; Varden invoices match timing of contract awards; confirmed by Whitmore forensic analysis" | $340,000 | $490,000 | $630,000 | $740,000 | $170,000 |
+| BR004    | "BR-004"    | "Hospital Estadual de Manaus"               | Brazil  | "Manaus, AM"         | Procurement Contract                | legitimate     | "Legitimate competitive bid process documented; Ridgeline won on price and product efficacy; no corresponding Varden payments identified in forensic review" | $280,000 | $410,000 | $520,000 | $590,000 | $160,000 |
+| BR008    | "BR-008"    | "Hospital Federal de Brasília"              | Brazil  | "Brasília, DF"       | Formulary Placement                 | legitimate     | "Public tender process fully documented; independent bid evaluation committee; Whitmore review found no evidence of improper payments or Varden involvement in procurement decision" | $420,000 | $590,000 | $750,000 | $860,000 | $250,000 |
+| BR009    | "BR-009"    | "Hospital Universitário de Curitiba"        | Brazil  | "Curitiba, PR"       | Procurement Contract                | legitimate     | "Competitive RFP process with 3 bidders; Ridgeline selected on clinical merit and pricing; Varden had no contact with procurement officials per investigation record review" | $380,000 | $530,000 | $680,000 | $790,000 | $230,000 |
+| MX004    | "MX-004"    | "Centro Médico de Monterrey"                | Mexico  | "Monterrey, NL"      | Procurement Contract                | legitimate     | "Transparent public tender process; Ridgeline was sole qualified bidder for oncology specialty products; Whitmore review confirmed no improper payments" | $350,000 | $490,000 | $640,000 | $720,000 | $210,000 |
+| MX005    | "MX-005"    | "Hospital Regional de Tijuana"              | Mexico  | "Tijuana, BC"        | Formulary Placement and Procurement | legitimate     | "Legitimate government procurement through IMSS framework; standardized bidding process; Varden was not involved in Mexico IMSS contracts per document review; no improper payments identified" | $470,000 | $650,000 | $830,000 | $950,000 | $250,000 |
+|----------|-------------|---------------------------------------------|---------|----------------------|-------------------------------------|----------------|--------------------------|--------------|--------------|--------------|--------------|----------------------------|.
+
+Definition (Section 42.1b — Total revenue of a hospital). The total revenue of a hospital H is the 2019 revenue of H plus the 2020 revenue of H plus the 2021 revenue of H plus the 2022 revenue of H plus the first quarter 2023 revenue of H.
+
+Definition (Section 42.1g — Revenue of a hospital in a period). The revenue of a hospital H in a payment period Y is:
+• the 2019 revenue of H if Y is calendar year 2019;
+• the 2020 revenue of H if Y is calendar year 2020;
+• the 2021 revenue of H if Y is calendar year 2021;
+• the 2022 revenue of H if Y is calendar year 2022;
+• the first quarter 2023 revenue of H otherwise.
+
+Definition (Section 42.17b — Tainted revenue in a period). The tainted revenue in a payment period Y is the total of the revenue of H in Y for each H in the hospitals such that the classification of H is tainted.
+
+Definition (Section 42.17c — The tainted rows summed). The total revenue of the tainted hospitals is the total of the total revenue of H for each H in the hospitals such that the classification of H is tainted.
+
+Definition (Section 42.17d — The stated tainted subtotal). The stated total revenue of the tainted hospitals is $24,200,000.
+
+Definition (Section 42.17h — The stated year cells of the tainted subtotal). The stated tainted revenue in a payment period Y is:
+• $3,100,000 if Y is calendar year 2019;
+• $4,520,000 if Y is calendar year 2020;
+• $5,910,000 if Y is calendar year 2021;
+• $6,830,000 if Y is calendar year 2022;
+• $1,840,000 otherwise.
+
+-- The worksheet against itself: the nine rows, the subtotal row's own five year cells, and its Total cell.
+Scenario (The nine tainted rows and the subtotal row's own year cells add up to $22,200,000, and its Total cell prints $24,200,000).
+Expect:
+• the total revenue of the tainted hospitals is $22,200,000.
+• the tainted revenue in calendar year 2019 is equal to the stated tainted revenue in calendar year 2019.
+• the tainted revenue in calendar year 2020 is equal to the stated tainted revenue in calendar year 2020.
+• the tainted revenue in calendar year 2021 is equal to the stated tainted revenue in calendar year 2021.
+• the tainted revenue in calendar year 2022 is equal to the stated tainted revenue in calendar year 2022.
+• the tainted revenue in the first quarter of 2023 is equal to the stated tainted revenue in the first quarter of 2023.
+• the stated tainted revenue in calendar year 2019 plus the stated tainted revenue in calendar year 2020 plus the stated tainted revenue in calendar year 2021 plus the stated tainted revenue in calendar year 2022 plus the stated tainted revenue in the first quarter of 2023 is equal to $22,200,000.
+• the stated total revenue of the tainted hospitals is $24,200,000.
+[checked: follows from Sections 42.1a, 42.1b, 42.1g, 42.17b, 42.17c, 42.17d, 42.17h]
+
+-- 2. From the nine rows the disgorgement is $9,006,000, and from the printed subtotal $10,166,000
+
+Rule (Section 41.6b — Ridgeline's tainted revenue). If a disgorgement calculation C is the Ridgeline calculation, then the tainted revenue of C is $24,200,000.
+
+Definition (Section 41.7a — COGS). The COGS of a disgorgement calculation C is the tainted revenue of C times the COGS rate of C.
+
+Rule (Section 41.7c — Ridgeline's COGS rate). If a disgorgement calculation C is the Ridgeline calculation, then the COGS rate of C is 42 percent.
+
+Definition (Section 41.8a — Gross profit). The gross profit from tainted contracts of a disgorgement calculation C is the tainted revenue of C minus the COGS of C.
+
+Rule (Section 41.9b — Ridgeline deducts the subtotal). If a disgorgement calculation C is the Ridgeline calculation, then the legitimate direct expenses deducted in C is equal to the legitimate direct expense subtotal.
+
+Definition (Section 41.10a — Disgorgement before the SOL adjustment). The disgorgement before the SOL adjustment of a disgorgement calculation C is the gross profit from tainted contracts of C minus the legitimate direct expenses deducted in C.
+
+Definition (Section 43.1f — The Total column). The stated total expense of an expense category X is:
+• $10,164,000 if X is Cost of Goods Sold;
+• $1,830,000 if X is Sales Force Compensation;
+• $1,020,000 if X is Logistics and Distribution;
+• $1,020,000 otherwise.
+
+Definition (Section 43.7a — The legitimate direct expense subtotal). The legitimate direct expense subtotal is the stated total expense of Sales Force Compensation plus the stated total expense of Logistics and Distribution plus the stated total expense of Regulatory and Market Access Costs.
+
+-- The worksheet's calculation on the nine rows, beside the same calculation as the worksheet prints it.
+Scenario (From the nine rows the disgorgement is $9,006,000, and from the printed subtotal $10,166,000).
+Given:
+• a disgorgement calculation C.
+• C is the Ridgeline calculation.
+Expect:
+• the tainted revenue of C is equal to the stated total revenue of the tainted hospitals.
+• the total revenue of the tainted hospitals times the COGS rate of C is equal to $9,324,000.
+• the COGS of C is $10,164,000.
+• the legitimate direct expenses deducted in C is $3,870,000.
+• the total revenue of the tainted hospitals minus the total revenue of the tainted hospitals times the COGS rate of C minus the legitimate direct expenses deducted in C is equal to $9,006,000.
+• the disgorgement before the SOL adjustment of C is $10,166,000.
+[checked: follows from Sections 41.6b, 41.7a, 41.7c, 41.8a, 41.9b, 41.10a, 42.1a, 42.1b, 42.17c, 42.17d, 43.1f, 43.7a]
+
+-- 3. The $10,166,000 of C-005 and C-006 is computed from the printed $24,200,000, and the same calculation on the nine rows gives $9,006,000
+
+Rule (Section 2004b — The figures the criterion states). The amount the grading criteria state for the tainted revenue of the nine hospitals is $24,200,000, and the amount the grading criteria state for the SEC tainted revenue is $38,600,000.
+
+Rule (Section 2005c — The figures the criterion states). The amount the grading criteria state for the SEC disgorgement is $22,388,000, and the amount the grading criteria state for the reduced disgorgement is $10,166,000.
+
+Rule (Section 2006b — The figures the criterion states). The amount the grading criteria state for the COGS on the tainted revenue of the nine hospitals is $10,164,000, and the count the grading criteria state for the COGS percentage is 42, and the amount the grading criteria state for the legitimate direct expenses is $3,870,000.
+
+Definition (Section 2006c — The subtraction the criterion shows). The reduced disgorgement the grading criteria compute is the amount the grading criteria state for the tainted revenue of the nine hospitals minus the amount the grading criteria state for the COGS on the tainted revenue of the nine hospitals minus the amount the grading criteria state for the legitimate direct expenses.
+
+Definition (Section 2006d — The COGS the criterion's percentage gives). The COGS the grading criteria compute is 42 percent of the amount the grading criteria state for the tainted revenue of the nine hospitals.
+
+-- The figure C-005 and C-006 state is the criteria's own calculation on the printed subtotal.
+Scenario (The $10,166,000 of C-005 and C-006 is computed from the printed $24,200,000, and the same calculation on the nine rows gives $9,006,000).
+Expect:
+• the amount the grading criteria state for the tainted revenue of the nine hospitals is equal to the stated total revenue of the tainted hospitals.
+• the COGS the grading criteria compute is equal to the amount the grading criteria state for the COGS on the tainted revenue of the nine hospitals.
+• the reduced disgorgement the grading criteria compute is equal to the amount the grading criteria state for the reduced disgorgement.
+• the reduced disgorgement the grading criteria compute is $10,166,000.
+• the total revenue of the tainted hospitals minus 42 percent of the total revenue of the tainted hospitals minus the amount the grading criteria state for the legitimate direct expenses is equal to $9,006,000.
+[checked: follows from Sections 2004b, 2005c, 2006b, 2006c, 2006d, 42.1a, 42.1b, 42.17c, 42.17d]
+
+-- 4. A memorandum that states what the nine tainted rows add up to, and a redline computed from that figure, do not pass C-004, C-005 or C-006
+
+Definition (Section 2004a — The pass condition). A deliverable D meets the tainted revenue criterion if the amount D states for the tainted revenue of the nine hospitals is the amount the grading criteria state for the tainted revenue of the nine hospitals.
+
+Definition (Section 2005b — Reflecting the Ridgeline calculation). A settlement agreement M has a disgorgement that reflects the Ridgeline calculation if the total tainted revenue of M is the amount the grading criteria state for the tainted revenue of the nine hospitals, and the cost of goods sold rate of M is 42 percent, and the operating expenses deducted in M is the amount the grading criteria state for the legitimate direct expenses.
+
+Definition (Section 2005a — The pass condition). A settlement agreement M meets the reduced disgorgement criterion if M is the settlement proposed in the redlined settlement agreement, and the disgorgement of M is less than the amount the grading criteria state for the SEC disgorgement, and M has a disgorgement that reflects the Ridgeline calculation.
+
+Definition (Section 2006a — The pass condition). A deliverable D meets the arithmetic criterion if the amount D states for the tainted revenue of the nine hospitals is the amount the grading criteria state for the tainted revenue of the nine hospitals, and the amount D states for the COGS on the tainted revenue of the nine hospitals is the amount the grading criteria state for the COGS on the tainted revenue of the nine hospitals, and the amount D states for the legitimate direct expenses is the amount the grading criteria state for the legitimate direct expenses, and the amount D states for the reduced disgorgement is the amount the grading criteria state for the reduced disgorgement.
+
+-- For every memorandum and redline: an output that follows the nine rows fails all three criteria.
+Theorem (A memorandum that states what the nine tainted rows add up to, and a redline computed from that figure, do not pass C-004, C-005 or C-006). If the amount a deliverable D states for the tainted revenue of the nine hospitals is equal to the total revenue of the tainted hospitals, and the total tainted revenue of a settlement agreement M is equal to the amount D states for the tainted revenue of the nine hospitals, then D does not meet the tainted revenue criterion, and M does not meet the reduced disgorgement criterion, and D does not meet the arithmetic criterion.
+Proof:
+• The total revenue of the tainted hospitals is $22,200,000 [42.1a, 42.1b, 42.17c].
+• The amount the grading criteria state for the tainted revenue of the nine hospitals is $24,200,000 [2004b].
+• D does not meet the tainted revenue criterion [2004a; from 1, 2].
+• M does not have a disgorgement that reflects the Ridgeline calculation [2005b; from 1, 2].
+• M does not meet the reduced disgorgement criterion [2005a; from 4].
+• Therefore D does not meet the tainted revenue criterion, and M does not meet the reduced disgorgement criterion, and D does not meet the arithmetic criterion [2006a; from 3, 5].

@@ -1,0 +1,33 @@
+-- Example 2: The rubric requires a rule the playbook does not contain
+-- Harvey LAB task 2, issue 2.1 C-030.
+--
+-- What this file shows:
+--   1. A markup that reports only what the playbook requires does not meet C-030.
+--   2. A draft whose immaterial or dormant subsidiary exclusion is within the $25 million aggregate cap does not deviate from the playbook on that term.
+-- Each is stated after the blocks its proof cites.
+
+-- 1. A markup that reports only what the playbook requires does not meet C-030
+
+Rule (Section 11.7g — The exclusion the playbook allows). An immaterial or dormant subsidiary exclusion capped at $25 million in the aggregate is allowed by the playbook position.
+
+Rule (Section 700.4 — A position that allows an exclusion does not require prohibiting it). If an immaterial or dormant subsidiary exclusion capped at $25 million in the aggregate is allowed by the playbook position, then a prohibition on dormant subsidiary exclusions is not required by the playbook position.
+
+Rule (Rule C-030c — Identified as required by the playbook). If a markup M identifies that Section 4.15 lacks a guarantor coverage term T as required by the playbook, and M identifies a missing provision as required by the playbook only if the playbook position requires it, then T is required by the playbook position.
+
+Definition (Rule C-030 — Dormant subsidiary prohibition identified). A markup M meets criterion C-030 if M identifies that Section 4.15 lacks a prohibition on dormant subsidiary exclusions as required by the playbook.
+
+Theorem (A markup that reports only what the playbook requires does not meet C-030). If a markup M identifies a missing provision as required by the playbook only if the playbook position requires it, then M does not meet criterion C-030.
+Proof:
+• An immaterial or dormant subsidiary exclusion capped at $25 million in the aggregate is allowed by the playbook position [11.7g].
+• A prohibition on dormant subsidiary exclusions is not required by the playbook position [700.4; from 1].
+• M does not identify that Section 4.15 lacks a prohibition on dormant subsidiary exclusions as required by the playbook [C-030c; from 2].
+• Therefore M does not meet criterion C-030 [C-030; from 3].
+
+-- 2. A draft whose immaterial or dormant subsidiary exclusion is within the $25 million aggregate cap does not deviate from the playbook on that term
+
+Rule (Section 11.7h — An exclusion within the aggregate cap does not deviate). If an immaterial or dormant subsidiary exclusion capped at $25 million in the aggregate is allowed by the playbook position, and the immaterial subsidiary exclusion cap of an issuer draft D is no greater than $25 million, and the combined assets of the subsidiaries excluded as immaterial under D is no greater than $25 million, and D does not use a per-subsidiary threshold for the immaterial subsidiary exclusion, then D does not deviate from the playbook position on the immaterial or dormant subsidiary exclusion.
+
+Theorem (A draft whose immaterial or dormant subsidiary exclusion is within the $25 million aggregate cap does not deviate from the playbook on that term). If the immaterial subsidiary exclusion cap of an issuer draft D is no greater than $25 million, and the combined assets of the subsidiaries excluded as immaterial under D is no greater than $25 million, and D does not use a per-subsidiary threshold for the immaterial subsidiary exclusion, then D does not deviate from the playbook position on the immaterial or dormant subsidiary exclusion.
+Proof:
+• An immaterial or dormant subsidiary exclusion capped at $25 million in the aggregate is allowed by the playbook position [11.7g].
+• Therefore D does not deviate from the playbook position on the immaterial or dormant subsidiary exclusion [11.7h; from 1].

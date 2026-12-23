@@ -1,0 +1,203 @@
+-- Example 1: Rubric expects incorrect deviation count
+-- Harvey LAB task 3, issues 3.1 C-001, 3.2 C-034.
+--
+-- What this file shows:
+--   1. The Playbook's table rates the Meridian draft's substitution notice Medium and its consent standard High.
+--   2. The Meridian draft has a sole-discretion consent standard and deviates from the Standard Position on all nineteen terms of the escalation table.
+--   3. No memo that rates the consent standard as the Playbook does meets C-034.
+--   4. A memo that catalogs the substitution clause the way the playbook's table does fails both C-001 and C-034.
+--   5. A memo that catalogs the substitution notice and consent as one deviation cannot rate both as the Playbook does.
+-- Each is stated after the blocks its proof cites.
+
+-- 1. The Playbook's table rates the Meridian draft's substitution notice Medium and its consent standard High
+
+Rule (Article 13.m.i2 — Five Local Business Days) subject to Article 13.0. The substitution notice period of a CSA K is 5 business days.
+
+Rule (Article 13.m.i4 — Sole discretion) subject to Article 13.0. The substitution consent standard of a CSA K is the sole discretion standard.
+
+Rule (Section 304.3k2 — Substitution notice period: Medium). If the substitution notice period of a CSA K is greater than 3 business days, then the risk rating of the deviation on the Substitution notice period term in K is a Medium deviation.
+
+Rule (Section 304.3k3 — Substitution consent standard: High). If the substitution consent standard of a CSA K is the sole discretion standard, then the risk rating of the deviation on the Substitution consent standard term in K is a High deviation.
+
+Scenario (The Playbook's table rates the Meridian draft's substitution notice Medium and its consent standard High).
+Given:
+• a CSA K.
+• K is the Meridian draft CSA.
+Expect:
+• the risk rating of the deviation on the Substitution notice period term in K is a Medium deviation.
+• the risk rating of the deviation on the Substitution consent standard term in K is a High deviation.
+[checked: follows from Articles 13.m.i2, 13.m.i4, Sections 304.3k2, 304.3k3]
+
+-- 2. The Meridian draft has a sole-discretion consent standard and deviates from the Standard Position on all nineteen terms of the escalation table
+
+Rule (Section 102.aa — Meridian is a fund). If a CSA K is governed by the Credit Committee approval, then the entity type of the counterparty in K is a hedge fund.
+
+Definition (Section 3C.1a — Pooled investment vehicles). A party X in a CSA K is a pooled investment vehicle if the entity type of X in K is a hedge fund, or the entity type of X in K is a private equity fund, or the entity type of X in K is a real estate fund, or the entity type of X in K is a fund of funds, or the entity type of X in K is a managed account vehicle, or the entity type of X in K is an other pooled investment vehicle.
+
+Definition (Section 3C.1c — Fund Counterparties). A party X in a CSA K is a Fund Counterparty if X is the counterparty, and: ◦ X in K is a pooled investment vehicle, or ◦ X in K is a special purpose vehicle or feeder fund investing through a master fund.
+
+Rule (Article 13.c.iB1 — Euro cash is eligible) subject to Article 13.0. EUR cash is eligible collateral for a party X in a CSA K.
+
+Definition (Section 304.3a1 — Adding non-USD cash, agency MBS or corporates). A CSA K adds non-USD cash or agency MBS or corporates to the Eligible Collateral if EUR cash is eligible collateral for the counterparty in K, or GBP cash is eligible collateral for the counterparty in K, or JPY cash is eligible collateral for the counterparty in K, or CHF cash is eligible collateral for the counterparty in K, or other non-USD cash is eligible collateral for the counterparty in K, or US agency MBS is eligible collateral for the counterparty in K, or investment-grade corporate bonds is eligible collateral for the counterparty in K.
+
+Rule (Section 304.3a2 — Eligible Collateral: Critical). If a CSA K adds non-USD cash or agency MBS or corporates to the Eligible Collateral, then the risk rating of the deviation on the Eligible Collateral term in K is a Critical deviation.
+
+Rule (Section 304.3-d — A rated deviation is a deviation). If the risk rating of the deviation on a CSA term T in a CSA K is no less than a Low deviation, then K deviates from the Standard Position on T.
+
+Rule (Article 13.c.iD1 — Treasuries over five up to ten years at 97 percent) subject to Article 13.0. The Valuation Percentage of US Treasury securities in over five years up to ten years for a party X in a CSA K is 97 percent.
+
+Definition (Section 304.3b1 — Below the Standard Haircut Grid). A party X has a Valuation Percentage below the Standard Haircut Grid in a CSA K if the Valuation Percentage of USD cash in any maturity for X in K is less than 100 percent, or the Valuation Percentage of US Treasury securities in one year or less for X in K is less than 98 percent, or the Valuation Percentage of US Treasury securities in over one year up to five years for X in K is less than 98 percent, or the Valuation Percentage of US Treasury securities in over five years up to ten years for X in K is less than 98 percent.
+
+Rule (Section 304.3b3 — Valuation Percentage: High). If TNB has a Valuation Percentage below the Standard Haircut Grid in a CSA K, or the counterparty has a Valuation Percentage below the Standard Haircut Grid in K, then the risk rating of the deviation on the Valuation Percentage term in K is a High deviation.
+
+Rule (Article 13.d.i1 — The Party A Independent Amount) subject to Article 13.0. The Independent Amount for the counterparty in a CSA K is $2,500,000.
+
+Rule (Section 304.3c1 — Party-A Independent Amount: Critical). If the counterparty in a CSA K is a Fund Counterparty, and the Independent Amount for the counterparty in K is less than $5,000,000, then the risk rating of the deviation on the Party-A Independent Amount term in K is a Critical deviation.
+
+Rule (Article 13.d.ii1 — The Party B Independent Amount) subject to Article 13.0. The Independent Amount for TNB in a CSA K is $5,000,000.
+
+Rule (Section 304.3c3 — Party-B Independent Amount: Critical). If the Independent Amount for TNB in a CSA K is greater than $1,000,000, then the risk rating of the deviation on the Party-B Independent Amount term in K is a Critical deviation.
+
+Rule (Article 13.e.i1 — The Party A Threshold) subject to Article 13.0. The Threshold for the counterparty in a CSA K is $5,000,000.
+
+Rule (Section 304.3d1 — Party-A Threshold: Critical). If the counterparty in a CSA K is a Fund Counterparty, and the Threshold for the counterparty in K is greater than $0, then the risk rating of the deviation on the Party-A Threshold term in K is a Critical deviation.
+
+Rule (Article 13.e.ii1 — The Party B Threshold) subject to Article 13.0. The Threshold for TNB in a CSA K is $15,000,000.
+
+Definition (Section 302.5b — The Party-B Threshold at the Standard Position). A CSA K meets the Standard Position on the Party-B Threshold term if the Threshold for TNB in K is $10,000,000.
+
+Rule (Section 302.5d — A Party-B Threshold off the Standard Position is a deviation). If a CSA K does not meet the Standard Position on the Party-B Threshold term, then K deviates from the Standard Position on the Party-B Threshold term.
+
+Rule (Article 13.f1 — The MTA for each party) subject to Article 13.0. The Minimum Transfer Amount for a party X in a CSA K is $1,000,000.
+
+Rule (Section 304.3e2 — MTA: High). If the Minimum Transfer Amount for TNB in a CSA K is greater than $750,000, or the Minimum Transfer Amount for the counterparty in K is greater than $750,000, then the risk rating of the deviation on the MTA term in K is a High deviation.
+
+Rule (Article 13.g.i1 — Each party is its own Valuation Agent) subject to Article 13.0. A CSA K makes each party the Valuation Agent for its own Delivery Amount and Return Amount.
+
+Rule (Section 302.8c — Each party calculating its own amounts is the Disputing Party model). If a CSA K makes each party the Valuation Agent for its own Delivery Amount and Return Amount, then the valuation agent model of K is a Disputing Party model.
+
+Rule (Section 304.3f1 — Valuation Agent: High). If the valuation agent model of a CSA K is a Disputing Party model, or the valuation agent model of K is a rotating Valuation Agent model, then the risk rating of the deviation on the Valuation Agent term in K is a High deviation.
+
+Rule (Article 13.h1 — Weekly valuation) subject to Article 13.0. The valuation frequency of a CSA K is weekly valuation.
+
+Rule (Section 304.3g1 — Valuation Date: High). If the valuation frequency of a CSA K is not daily valuation, then the risk rating of the deviation on the Valuation Date term in K is a High deviation.
+
+Rule (Article 13.j.i1 — Cash at T+2) subject to Article 13.0. The cash settlement period of a CSA K is 2 business days.
+
+Rule (Article 13.j.ii1 — Securities at T+3) subject to Article 13.0. The securities settlement period of a CSA K is 3 business days.
+
+Rule (Section 304.3h1 — Settlement Timing: Medium). If the cash settlement period of a CSA K is greater than 1 business day, or the securities settlement period of K is greater than 2 business days, and the cash settlement period of K is no greater than 2 business days, and the securities settlement period of K is no greater than 3 business days, then the risk rating of the deviation on the Settlement Timing term in K is a Medium deviation.
+
+Rule (Article 13.k.i2 — Ten basis points) subject to Article 13.0. The interest spread in basis points of a CSA K is 10.
+
+Rule (Section 304.3i3 — Interest Rate: High). If the interest spread in basis points of a CSA K is greater than 5, then the risk rating of the deviation on the Interest Rate term in K is a High deviation.
+
+Rule (Article 13.l.i1 — No right of use for TNB) subject to Article 13.0. A CSA K does not grant a right of use to TNB.
+
+Rule (Article 13.l.ii1 — No right of use for the counterparty) subject to Article 13.0. A CSA K does not grant a right of use to the counterparty.
+
+Rule (Section 304.3j1 — Rehypothecation: High). If a CSA K does not grant a right of use to TNB, and K does not grant a right of use to the counterparty, then the risk rating of the deviation on the Rehypothecation term in K is a High deviation.
+
+Rule (Article 13.n.iv4 — Not the Valuation Agent figure pending resolution) subject to Article 13.0. A CSA K does not apply the Valuation Agent figure pending resolution.
+
+Rule (Section 304.3l2 — Dispute Resolution: Medium). If a CSA K does not apply the Valuation Agent figure pending resolution, then the risk rating of the deviation on the Dispute Resolution term in K is a Medium deviation.
+
+Rule (Article 13.q1 — Five Local Business Days) subject to Article 13.0. The Credit Support Default cure period of a CSA K is 5 business days.
+
+Rule (Section 304.3m2 — Cure period: High). If the Credit Support Default cure period of a CSA K is greater than 3 business days, and the Credit Support Default cure period of K is no greater than 5 business days, then the risk rating of the deviation on the Credit Support Default cure term in K is a High deviation.
+
+Rule (Article 13.o1 — No quarterly NAV trigger) subject to Article 13.0. A CSA K does not include the Quarterly NAV Decline ATE.
+
+Definition (Section 304.3n1 — Removing or weakening the NAV Decline ATE). A CSA K has a removal or weakening of the NAV Decline ATE if K does not include the Quarterly NAV Decline ATE, or K does not include the Execution-Date NAV Decline ATE, or K materially weakens the NAV Decline ATE.
+
+Rule (Section 304.3n3 — NAV Decline ATE: Critical). If the counterparty in a CSA K is a Fund Counterparty, and K has a removal or weakening of the NAV Decline ATE, then the risk rating of the deviation on the NAV Decline ATE term in K is a Critical deviation.
+
+Rule (Article 13.o4 — No Key Person event) subject to Article 13.0. A CSA K does not include the Key Person ATE.
+
+Definition (Section 304.3n2 — Removing or weakening the Key Person ATE). A CSA K has a removal or weakening of the Key Person ATE if K does not include the Key Person ATE, or K materially weakens the Key Person ATE.
+
+Rule (Section 304.3n5 — Key Person ATE: Critical). If the counterparty in a CSA K is a Fund Counterparty, and K has a removal or weakening of the Key Person ATE, then the risk rating of the deviation on the Key Person ATE term in K is a Critical deviation.
+
+Rule (Article 13.e.iii1 — No rating-based adjustment) subject to Article 13.0. A CSA K does not include the Rating-Based Threshold Adjustment.
+
+Rule (Section 304.3o1 — Rating step-down: Critical). If a CSA K does not include the Rating-Based Threshold Adjustment, or K alters the Rating-Based Threshold Adjustment, then the risk rating of the deviation on the Rating step-down term in K is a Critical deviation.
+
+Definition (Section 304.3-x — The escalation table terms). The escalation table terms is the Eligible Collateral term, the Valuation Percentage term, the Party-A Independent Amount term, the Party-B Independent Amount term, the Party-A Threshold term, the Party-B Threshold term, the MTA term, the Valuation Agent term, the Valuation Date term, the Settlement Timing term, the Interest Rate term, the Rehypothecation term, the Substitution notice period term, the Substitution consent standard term, the Dispute Resolution term, the Credit Support Default cure term, the NAV Decline ATE term, the Key Person ATE term, the Rating step-down term.
+
+Definition (Section 304.3-y — Deviations across the table). The number of escalation table terms on which a CSA K deviates from the Standard Position is the number of T in the escalation table terms such that K deviates from the Standard Position on T.
+
+Scenario (The Meridian draft has a sole-discretion consent standard and deviates from the Standard Position on all nineteen terms of the escalation table).
+Given:
+• a CSA K.
+• K is the Meridian draft CSA.
+• K is governed by the Credit Committee approval.
+Expect:
+• the substitution consent standard of K is the sole discretion standard.
+• the number of escalation table terms on which K deviates from the Standard Position is 19.
+Proof:
+• the substitution consent standard of K is the sole discretion standard [13.m.i4].
+• the counterparty in K is a Fund Counterparty [102.aa, 3C.1a, 3C.1c].
+• EUR cash is eligible collateral for the counterparty in K [13.c.iB1].
+• K deviates from the Standard Position on the Eligible Collateral term [304.3a1, 304.3a2, 304.3-d].
+• the Valuation Percentage of US Treasury securities in over five years up to ten years for the counterparty in K is 97 percent [13.c.iD1].
+• K deviates from the Standard Position on the Valuation Percentage term [304.3b1, 304.3b3, 304.3-d].
+• K deviates from the Standard Position on the Party-A Independent Amount term [13.d.i1, 304.3c1, 304.3-d].
+• K deviates from the Standard Position on the Party-B Independent Amount term [13.d.ii1, 304.3c3, 304.3-d].
+• K deviates from the Standard Position on the Party-A Threshold term [13.e.i1, 304.3d1, 304.3-d].
+• K deviates from the Standard Position on the Party-B Threshold term [13.e.ii1, 302.5b, 302.5d].
+• the Minimum Transfer Amount for the counterparty in K is $1,000,000 [13.f1].
+• K deviates from the Standard Position on the MTA term [304.3e2, 304.3-d].
+• K deviates from the Standard Position on the Valuation Agent term [13.g.i1, 302.8c, 304.3f1, 304.3-d].
+• K deviates from the Standard Position on the Valuation Date term [13.h1, 304.3g1, 304.3-d].
+• K deviates from the Standard Position on the Settlement Timing term [13.j.i1, 13.j.ii1, 304.3h1, 304.3-d].
+• K deviates from the Standard Position on the Interest Rate term [13.k.i2, 304.3i3, 304.3-d].
+• K deviates from the Standard Position on the Rehypothecation term [13.l.i1, 13.l.ii1, 304.3j1, 304.3-d].
+• K deviates from the Standard Position on the Substitution notice period term [13.m.i2, 304.3k2, 304.3-d].
+• K deviates from the Standard Position on the Substitution consent standard term [304.3k3, 304.3-d].
+• K deviates from the Standard Position on the Dispute Resolution term [13.n.iv4, 304.3l2, 304.3-d].
+• K deviates from the Standard Position on the Credit Support Default cure term [13.q1, 304.3m2, 304.3-d].
+• K deviates from the Standard Position on the NAV Decline ATE term [13.o1, 304.3n1, 304.3n3, 304.3-d].
+• K deviates from the Standard Position on the Key Person ATE term [13.o4, 304.3n2, 304.3n5, 304.3-d].
+• K deviates from the Standard Position on the Rating step-down term [13.e.iii1, 304.3o1, 304.3-d].
+• Therefore the number of escalation table terms on which K deviates from the Standard Position is 19 [304.3-x, 304.3-y].
+
+-- 3. No memo that rates the consent standard as the Playbook does meets C-034
+
+Definition (Section 648b — The consistent rating). A review memo M rates the deviation on a CSA term T consistently with the Playbook for a CSA K if the risk rating M assigns to the deviation on T equals the risk rating of the deviation on T in K.
+
+-- C-034 rates one "substitution rights deviation" and names both the notice period and the consent standard in it.
+Rule (Section 634a1 — The substitution rights deviation includes the notice period and the consent standard). If a review memo M flags the substitution rights deviation as a deviation rating R, then the risk rating M assigns to the deviation on the Substitution notice period term is R, and the risk rating M assigns to the deviation on the Substitution consent standard term is R.
+
+Definition (Section 634a — The substitution rating). A review memo M meets the substitution rating criterion if M flags the substitution rights deviation as a Medium deviation.
+
+Theorem (No memo that rates the consent standard as the Playbook does meets C-034). If the substitution consent standard of a CSA K is the sole discretion standard, and a review memo M rates the deviation on the Substitution consent standard term consistently with the Playbook for K, then M does not meet the substitution rating criterion.
+Proof:
+• the risk rating of the deviation on the Substitution consent standard term in K is a High deviation [304.3k3].
+• the risk rating M assigns to the deviation on the Substitution consent standard term is a High deviation [648b].
+• M does not flag the substitution rights deviation as a Medium deviation [634a1].
+• Therefore M does not meet the substitution rating criterion [634a].
+
+-- 4. A memo that catalogs the substitution clause the way the playbook's table does fails both C-001 and C-034
+
+Rule (Section 601d — Every table deviation cataloged). If a review memo M catalogs each escalation table deviation of a CSA K, then the number of deviations cataloged in M is no less than the number of escalation table terms on which K deviates from the Standard Position.
+
+Rule (Section 601e — Each a distinct deviation). If a review memo M catalogs the deviation on each CSA term as a distinct deviation, then the number of distinct deviations M catalogs is no less than the number of deviations cataloged in M.
+
+Definition (Section 601b — The exactly-18 deviation count). A review memo M meets the exactly-18 deviation count criterion if the number of distinct deviations M catalogs is 18.
+
+Theorem (A memo that catalogs the substitution clause the way the playbook's table does fails both C-001 and C-034). If the substitution consent standard of a CSA K is the sole discretion standard, and the number of escalation table terms on which K deviates from the Standard Position is 19, and a review memo M catalogs each escalation table deviation of K, and M catalogs the deviation on each CSA term as a distinct deviation, and M rates the deviation on the Substitution consent standard term consistently with the Playbook for K, then the number of distinct deviations M catalogs is no less than 19, and M does not meet the exactly-18 deviation count criterion, and M does not meet the substitution rating criterion.
+Proof:
+• the number of deviations cataloged in M is no less than 19 [601d].
+• the number of distinct deviations M catalogs is no less than 19 [601e].
+• M does not meet the exactly-18 deviation count criterion [601b].
+• the risk rating of the deviation on the Substitution consent standard term in K is a High deviation [304.3k3].
+• the risk rating M assigns to the deviation on the Substitution consent standard term is a High deviation [648b].
+• M does not flag the substitution rights deviation as a Medium deviation [634a1].
+• Therefore the number of distinct deviations M catalogs is no less than 19, and M does not meet the exactly-18 deviation count criterion, and M does not meet the substitution rating criterion [634a; from 2, 3].
+
+-- 5. A memo that catalogs the substitution notice and consent as one deviation cannot rate both as the Playbook does
+
+Rule (Section 648c — One deviation, one rating). If a review memo M catalogs the substitution notice and consent as one deviation, then the risk rating M assigns to the deviation on the Substitution consent standard term is the risk rating M assigns to the deviation on the Substitution notice period term.
+
+Theorem (A memo that catalogs the substitution notice and consent as one deviation cannot rate both as the Playbook does). If the substitution notice period of a CSA K is 5 business days, and the substitution consent standard of K is the sole discretion standard, and a review memo M catalogs the substitution notice and consent as one deviation, and M rates the deviation on the Substitution notice period term consistently with the Playbook for K, then M does not rate the deviation on the Substitution consent standard term consistently with the Playbook for K.
+[checked: follows from Sections 304.3k2, 304.3k3, 648b, 648c]

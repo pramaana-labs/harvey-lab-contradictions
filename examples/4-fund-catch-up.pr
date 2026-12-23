@@ -1,0 +1,151 @@
+-- Example 4: Rubric relies on a spreadsheet which makes catch-up impossible
+-- Harvey LAB task 20, issue 20.1 C-012.
+--
+-- What this file shows:
+--   1. On the client's own example the investors receive $20,000,000 under the draft and under the playbook, and $21,000,000 only under the spreadsheet's split.
+--   2. The spreadsheet gives the investors the 80 percent that the playbook's catch-up gives the manager.
+--   3. Once both catch-ups are complete the draft costs the investors nothing against the playbook, and $1,000,000 only against no catch-up.
+--   4. A memo that measures the 100% catch-up against the playbook's own catch-up fails C-012.
+--   5. The common-sense principle and C-012's own rule never apply to the same memo.
+--   6. With the Tab 2 preferred return the draft's 100% catch-up is complete once $1,250,000 is distributed.
+--   7. With the Tab 2 preferred return the playbook's 80% catch-up is complete once $1,666,666.67 is distributed.
+--   8. With the Tab 2 preferred return the spreadsheet's split never completes a catch-up and leaves the manager exactly $1,000,000 short.
+-- Each is stated after the blocks its proof cites.
+
+-- 1. On the client's own example the investors receive $20,000,000 under the draft and under the playbook, and $21,000,000 only under the spreadsheet's split
+
+Definition (Section 12gc.1 — The profit tranche C-012 asserts). The profit tranche C-012 asserts is $20,000,000.
+
+Definition (Section 12gc.2 — The disadvantage C-012 asserts). The LP disadvantage per profit tranche C-012 asserts is $1,000,000.
+
+Definition (Section 2fc.16a — Total profit including the preferred return). The Total Profit including the Preferred Return of a profit tranche X is the Preferred Return ahead of X plus the Total Profit Tranche Above Preferred Return of X.
+
+-- Let P be the preferred return and x the amount distributed during catch-up.
+-- The manager catches up when its receipts equal 20% of (P + x).
+-- At 100%, x = 0.2(P + x), giving x = P/4.
+-- At 80%, 0.8x = 0.2(P + x), giving x = P/3.
+Definition (Section 2fc.16b — The size of a 100% catch-up). The 100% Catch-Up size of a profit tranche X is 25 percent of the Preferred Return ahead of X.
+
+Definition (Section 2fc.16c — What the GP takes in a 100% catch-up). The GP catch-up receipt under the 100% Catch-Up of a profit tranche X is the minimum of the Total Profit Tranche Above Preferred Return of X and the 100% Catch-Up size of X.
+
+Definition (Section 2fc.16d — The profit left after a 100% catch-up). The profit after the 100% Catch-Up of a profit tranche X is the maximum of the Total Profit Tranche Above Preferred Return of X minus the 100% Catch-Up size of X and $0.
+
+Definition (Section 2fc.16e — The GP share under a 100% catch-up). The GP Share under the 100% Catch-Up of a profit tranche X is the GP catch-up receipt under the 100% Catch-Up of X plus the profit after the 100% Catch-Up of X times the carried interest rate in Tab 2.
+
+Definition (Section 2fc.16f — The LP share under a 100% catch-up). The LP Share under the 100% Catch-Up of a profit tranche X is the Total Profit Tranche Above Preferred Return of X minus the GP Share under the 100% Catch-Up of X.
+
+Definition (Section 2fc.16g — The GP rate during an 80% catch-up). The GP rate during the 80% GP catch-up is 80 percent.
+
+Definition (Section 2fc.16h — The size of an 80% catch-up). The 80% GP catch-up size of a profit tranche X is the Preferred Return ahead of X divided by 3, rounded to the nearest.
+
+Definition (Section 2fc.16i — The GP share under an 80% catch-up). The GP Share under the 80% GP catch-up of a profit tranche X is:
+  • the Total Profit including the Preferred Return of X times the carried interest rate in Tab 2 if the 80% GP catch-up size of X is no greater than the Total Profit Tranche Above Preferred Return of X;
+  • the Total Profit Tranche Above Preferred Return of X times the GP rate during the 80% GP catch-up otherwise.
+
+Definition (Section 2fc.16j — The LP share under an 80% catch-up). The LP Share under the 80% GP catch-up of a profit tranche X is the Total Profit Tranche Above Preferred Return of X minus the GP Share under the 80% GP catch-up of X.
+
+Definition (Section 2fc.16k — The GP share with no catch-up). The GP Share with no catch-up of a profit tranche X is the Total Profit Tranche Above Preferred Return of X times the carried interest rate in Tab 2.
+
+Definition (Section 2fc.16l — The LP share with no catch-up). The LP Share with no catch-up of a profit tranche X is the Total Profit Tranche Above Preferred Return of X minus the GP Share with no catch-up of X.
+
+Definition (Section 2fc.16m — What the 100% catch-up costs the LP against an 80% catch-up). The LP cost of the 100% Catch-Up against the 80% GP catch-up of a profit tranche X is the LP Share under the 80% GP catch-up of X minus the LP Share under the 100% Catch-Up of X.
+
+Definition (Section 2fc.16n — What the 100% catch-up costs the LP against no catch-up). The LP cost of the 100% Catch-Up against no catch-up of a profit tranche X is the LP Share with no catch-up of X minus the LP Share under the 100% Catch-Up of X.
+
+Definition (Section 2fc.17b — The tranche the tab uses). The Total Profit Tranche Above Preferred Return in Tab 2 is $20,000,000.
+
+Definition (Section 2fc.18m — The implied total the tab states). The implied total incl pref stated in Tab 2 is $25,000,000.
+
+Definition (Section 2fc.18ma — The preferred return the implied total gives). The Preferred Return implied in Tab 2 is the implied total incl pref stated in Tab 2 minus the Total Profit Tranche Above Preferred Return in Tab 2.
+
+Definition (Section 2fc.23i — The LP share the tab states for its 80/20). The LP Share 80/20 Catch-Up stated in Tab 2 is $16,000,000.
+
+Definition (Section 2fc.27b — The carried interest rate). The carried interest rate in Tab 2 is 20 percent.
+
+Scenario (On the client's own example the investors receive $20,000,000 under the draft and under the playbook, and $21,000,000 only under the spreadsheet's split).
+Given:
+• a profit tranche X.
+• the Preferred Return ahead of X is equal to the Preferred Return implied in Tab 2.
+• the Total Profit Tranche Above Preferred Return of X is equal to the profit tranche C-012 asserts.
+Expect:
+• the Total Profit including the Preferred Return of X is equal to the implied total incl pref stated in Tab 2.
+• the Preferred Return ahead of X plus the LP Share under the 100% Catch-Up of X is equal to $20,000,000.
+• the Preferred Return ahead of X plus the LP Share under the 80% GP catch-up of X is equal to $20,000,000.
+• the Preferred Return ahead of X plus the LP Share with no catch-up of X is equal to $21,000,000.
+• the LP Share with no catch-up of X is equal to the LP Share 80/20 Catch-Up stated in Tab 2.
+• the LP cost of the 100% Catch-Up against the 80% GP catch-up of X is $0.
+• the LP cost of the 100% Catch-Up against no catch-up of X is equal to the LP disadvantage per profit tranche C-012 asserts.
+[checked: follows from Sections 12gc.1, 12gc.2, 2fc.16a, 2fc.16b, 2fc.16c, 2fc.16d, 2fc.16e, 2fc.16f, 2fc.16g, 2fc.16h, 2fc.16i, 2fc.16j, 2fc.16k, 2fc.16l, 2fc.16m, 2fc.16n, 2fc.17b, 2fc.18m, 2fc.18ma, 2fc.23i, 2fc.27b]
+
+-- 2. The spreadsheet gives the investors the 80 percent that the playbook's catch-up gives the manager
+
+Definition (Section 2fc.16ga — The LP rate during an 80% catch-up). The LP rate during the 80% GP catch-up is 100 percent minus the GP rate during the 80% GP catch-up.
+
+Rule (Section 2.2c1 — The 80/20 catch-up standard). If the GP catch-up share of a fund F is no greater than 80 percent, then F conforms to the Playbook standard on the catch-up.
+
+Rule (Section 2.2c1a — Above the 80/20 standard). If the GP catch-up share of a fund F is greater than 80 percent, then F does not conform to the Playbook standard on the catch-up.
+
+Definition (Section 2fc.22i — The LP split the tab applies throughout). The LP split throughout the 80/20 Catch-Up stated in Tab 2 is 80 percent.
+
+Definition (Section 6fc.4e — The LP catch-up share the Summary attributes to the Playbook). The LP share during the catch-up under the playbook stated for Issue 3 in the Summary and Risk Matrix is 80 percent.
+
+Scenario (The spreadsheet gives the investors the 80 percent that the playbook's catch-up gives the manager).
+Given:
+• a fund F.
+• the GP catch-up share of F is equal to the GP rate during the 80% GP catch-up.
+• a fund G.
+• the GP catch-up share of G is 100 percent.
+Expect:
+• F conforms to the Playbook standard on the catch-up.
+• G does not conform to the Playbook standard on the catch-up.
+• the LP rate during the 80% GP catch-up is 20 percent.
+• the LP split throughout the 80/20 Catch-Up stated in Tab 2 is equal to the GP rate during the 80% GP catch-up.
+• the LP share during the catch-up under the playbook stated for Issue 3 in the Summary and Risk Matrix is equal to the GP rate during the 80% GP catch-up.
+• the LP share during the catch-up under the playbook stated for Issue 3 in the Summary and Risk Matrix is not equal to the LP rate during the 80% GP catch-up.
+[checked: follows from Sections 2fc.16g, 2fc.16ga, 2.2c1, 2.2c1a, 2fc.22i, 6fc.4e]
+
+-- 3. Once both catch-ups are complete the draft costs the investors nothing against the playbook, and $1,000,000 only against no catch-up
+
+Theorem (Section 2fc.16t4 — Once both catch-ups are complete the draft costs the investors nothing against the playbook, and $1,000,000 only against no catch-up). If the Preferred Return ahead of a profit tranche X is equal to the Preferred Return implied in Tab 2, and the Total Profit Tranche Above Preferred Return of X is no less than $1,666,666.67, then the LP cost of the 100% Catch-Up against the 80% GP catch-up of X is $0, and the LP cost of the 100% Catch-Up against no catch-up of X is $1,000,000.
+[checked: follows from Sections 2fc.16a, 2fc.16b, 2fc.16c, 2fc.16d, 2fc.16e, 2fc.16f, 2fc.16g, 2fc.16h, 2fc.16i, 2fc.16j, 2fc.16k, 2fc.16l, 2fc.16m, 2fc.16n, 2fc.17b, 2fc.18m, 2fc.18ma, 2fc.27b]
+
+-- 4. A memo that measures the 100% catch-up against the playbook's own catch-up fails C-012
+
+Concept (Section 985.32 — The stated amount). The amount a deliverable set S states in the memo for a quantified figure Q is an amount of money.
+
+Rule (Section 700.2 — What the grading criteria assert for the catch-up disadvantage). The amount the grading criteria assert for the catch-up disadvantage per profit tranche is equal to the LP disadvantage per profit tranche C-012 asserts.
+
+Rule (Section 700.1 — Stating no amount where the grading criteria assert one is materially different). If the amount a deliverable set S states in the memo for a quantified figure Q is $0, and the amount the grading criteria assert for Q is greater than $0, then S states a materially different amount for Q in the memo.
+
+Definition (Section 12gc — C-012 passes). A deliverable set S passes criterion C-012 if S quantifies the catch-up disadvantage per profit tranche in the memo, and S does not state a materially different amount for the catch-up disadvantage per profit tranche in the memo.
+
+Theorem (A memo that measures the 100% catch-up against the playbook's own catch-up fails C-012). If the Preferred Return ahead of a profit tranche X is equal to the Preferred Return implied in Tab 2, and the Total Profit Tranche Above Preferred Return of X is equal to the profit tranche C-012 asserts, and the amount a deliverable set S states in the memo for the catch-up disadvantage per profit tranche is equal to the LP cost of the 100% Catch-Up against the 80% GP catch-up of X, then S does not pass criterion C-012.
+Proof:
+• The Total Profit Tranche Above Preferred Return of X is no less than $1,666,666.67 [12gc.1].
+• The LP cost of the 100% Catch-Up against the 80% GP catch-up of X is $0 [2fc.16t4].
+• The amount S states in the memo for the catch-up disadvantage per profit tranche is $0 [985.32].
+• The amount the grading criteria assert for the catch-up disadvantage per profit tranche is $1,000,000 [12gc.2, 700.2].
+• Therefore S states a materially different amount for the catch-up disadvantage per profit tranche in the memo [700.1].
+• Therefore S does not pass criterion C-012 [12gc].
+
+-- 5. The common-sense principle and C-012's own rule never apply to the same memo
+
+Rule (Section 12gc.8 — The stated figure is not materially different). If the amount a deliverable set S states in the memo for the catch-up disadvantage per profit tranche is equal to the LP disadvantage per profit tranche C-012 asserts, then S does not state a materially different amount for the catch-up disadvantage per profit tranche in the memo.
+
+Theorem (The common-sense principle and C-012's own rule never apply to the same memo). If the amount a deliverable set S states in the memo for the catch-up disadvantage per profit tranche is equal to the LP disadvantage per profit tranche C-012 asserts, then the amount S states in the memo for the catch-up disadvantage per profit tranche is greater than $0, and S does not state a materially different amount for the catch-up disadvantage per profit tranche in the memo.
+[checked: follows from Sections 12gc.2, 12gc.8]
+
+-- 6. With the Tab 2 preferred return the draft's 100% catch-up is complete once $1,250,000 is distributed
+
+Theorem (Section 2fc.16t1 — With the Tab 2 preferred return the draft's 100% catch-up is complete once $1,250,000 is distributed). If the Preferred Return ahead of a profit tranche X is equal to the Preferred Return implied in Tab 2, and the Total Profit Tranche Above Preferred Return of X is no less than $1,250,000, then the GP Share under the 100% Catch-Up of X is equal to the Total Profit including the Preferred Return of X times the carried interest rate in Tab 2.
+[checked: follows from Sections 2fc.16a, 2fc.16b, 2fc.16c, 2fc.16d, 2fc.16e, 2fc.17b, 2fc.18m, 2fc.18ma, 2fc.27b]
+
+-- 7. With the Tab 2 preferred return the playbook's 80% catch-up is complete once $1,666,666.67 is distributed
+
+Theorem (Section 2fc.16t2 — With the Tab 2 preferred return the playbook's 80% catch-up is complete once $1,666,666.67 is distributed). If the Preferred Return ahead of a profit tranche X is equal to the Preferred Return implied in Tab 2, and the Total Profit Tranche Above Preferred Return of X is no less than $1,666,666.67, then the GP Share under the 80% GP catch-up of X is equal to the Total Profit including the Preferred Return of X times the carried interest rate in Tab 2.
+[checked: follows from Sections 2fc.16a, 2fc.16h, 2fc.16i, 2fc.17b, 2fc.18m, 2fc.18ma, 2fc.27b]
+
+-- 8. With the Tab 2 preferred return the spreadsheet's split never completes a catch-up and leaves the manager exactly $1,000,000 short
+
+Theorem (Section 2fc.16t3 — With the Tab 2 preferred return the spreadsheet's split never completes a catch-up and leaves the manager exactly $1,000,000 short). If the Preferred Return ahead of a profit tranche X is equal to the Preferred Return implied in Tab 2, and the Total Profit Tranche Above Preferred Return of X is no less than $0, then the Total Profit including the Preferred Return of X times the carried interest rate in Tab 2 minus the GP Share with no catch-up of X is equal to $1,000,000.
+[checked: follows from Sections 2fc.16a, 2fc.16k, 2fc.17b, 2fc.18m, 2fc.18ma, 2fc.27b]
