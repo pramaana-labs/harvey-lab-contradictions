@@ -1,6 +1,6 @@
 # Issues in Harvey LAB tasks
 
-Harvey released its Legal Agent Benchmark (LAB) in May 2026. It contains over 1,200 tasks across 24 legal practice areas and more than 75,000 expert-written rubric criteria. A task is counted as complete only if every criterion passes.
+Harvey released its Legal Agent Benchmark (LAB) Public 1.0 in May 2026. It contains over 1,200 tasks across 24 legal practice areas and more than 75,000 expert-written rubric criteria. A task is counted as complete only if every criterion passes.
 
 We focus on contract redlining tasks, where the agent produces a revised draft agreement with tracked changes, often accompanied by a memo explaining the proposed revisions. We audited 100 LAB tasks and found 38 issues in 29 of them. Quotes are from Harvey's files at [harveyai/harvey-labs `5f5ff55d1`](https://github.com/harveyai/harvey-labs/tree/5f5ff55d1cf8d90bed61d290561912efa453da44).
 
